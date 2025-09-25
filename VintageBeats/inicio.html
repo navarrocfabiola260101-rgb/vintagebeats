@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Beats</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: #FFFDD0;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Banner */
+        .banner {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            background-color: #1A1A1A;
+            animation: brilloPulsante 3s ease-in-out infinite alternate;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        @keyframes brilloPulsante {
+            0% { background: #1A1A1A; }
+            50% { background: radial-gradient(circle at center, rgba(255,215,0,0.3), #1A1A1A 90%); }
+            100% { background: #1A1A1A; }
+        }
+
+        /* Encabezado (Menú) */
+        header {
+            background-color: #880000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            max-width: 60px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: girar 7s linear infinite;
+        }
+
+        .logo span {
+            color: #FFFDD0;
+            font-size: 30px;
+            font-weight: bold;
+            text-shadow: 1px 1px #FFFDD0;
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Navegación */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #FFFDD0;
+            font-size: 18px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            border-bottom: 2px solid #FFD700;
+            color: #FFD700;
+        }
+        
+        /* Sección de inicio (video y texto) */
+        .intro {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 150px - 70px);
+            overflow: hidden;
+        }
+
+        .video-fondo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .intro-contenido {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .intro-texto {
+            color: #880000;
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        .intro-contenido h2 {
+            font-size: 2.5rem;
+            color: #880000;
+            text-align: center;
+        }
+
+        /* SECCIÓN DE PRODUCTOS (CARRUSEL DE SECCIONES) */
+        .productos-carrusel-secciones {
+            padding: 80px 0;
+            background-color: #FFFDD0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .productos-carrusel-secciones > h2 {
+            font-size: 2.5rem;
+            color: #880000;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        /* Contenedor del carrusel */
+        .carrusel-secciones {
+            display: flex;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+        }
+
+        /* Ocultar la barra de desplazamiento para IE, Edge y Firefox */
+        .carrusel-secciones {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .carrusel-secciones::-webkit-scrollbar {
+            display: none;
+        }
+
+        .categoria-productos {
+            flex-shrink: 0;
+            width: 100%;
+            scroll-snap-align: center;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .categoria-productos h3 {
+            font-size: 2rem;
+            color: #1A1A1A;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            justify-items: center;
+        }
+        
+        .producto-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .producto-card img:hover {
+            transform: scale(1.1);
+        }
+
+        .producto-info {
+            flex-grow: 1;
+        }
+
+        .producto-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: #1A1A1A;
+        }
+
+        .producto-info p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .producto-card .precio {
+            font-size: 1.2rem;
+            color: #880000;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .producto-card .btn-comprar {
+            background-color: #FFD700;
+            color: #1A1A1A;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            display: inline-block;
+            margin-top: auto;
+        }
+
+        .producto-card .btn-comprar:hover {
+            background-color: #ffc400;
+        }
+
+        /* Botones de navegación del carrusel de secciones */
+        .carrusel-botones {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 10px;
+            pointer-events: none;
+        }
+
+        .carrusel-botones button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            pointer-events: all;
+        }
+
+        .carrusel-botones button:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        /* --- SECCIÓN: GALERÍA Y VIDEO --- */
+        #galeria-video {
+            padding: 80px 20px;
+            background-color: #1A1A1A;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 60px;
+            display: inline-block;
+            border-bottom: 2px solid #880000;
+            padding-bottom: 10px;
+        }
+        
+        /* Contenedor principal de la galería */
+        .galeria-video-container {
+            display: flex;
+            flex-direction: column; /* Por defecto, apilado en móviles */
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Estilo para las tarjetas de la galería y el video */
+        .galeria-card, .video-card { /* Renombrado a galeria-card y video-card */
+            position: relative;
+            background-color: rgba(255, 253, 208, 0.1); /* Fondo semi-transparente */
+            backdrop-filter: blur(10px); /* Efecto de vidrio esmerilado */
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 253, 208, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .galeria-grid { /* Nuevo contenedor para las imágenes de la galería */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* 3 columnas o más */
+            gap: 20px;
+            width: 100%;
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            height: 180px; /* Altura fija para las imágenes */
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.5s;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            border: 2px solid transparent;
+            cursor: pointer; /* Indica que la imagen es clicable */
+        }
+
+        .galeria-grid img:hover {
+            transform: scale(1.05);
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .video-card video {
+            width: 100%;
+            max-height: 500px; /* Ajusta la altura máxima del video */
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            transition: box-shadow 0.5s;
+        }
+
+        .video-card video:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Responsive para la sección de galería y video */
+        @media (min-width: 992px) {
+            .galeria-video-container {
+                flex-direction: row; /* Horizontal en escritorios */
+                align-items: flex-start;
+                justify-content: center;
+            }
+            
+            .galeria-card {
+                flex: 1; /* Ocupa la mitad del espacio */
+            }
+            
+            .video-card {
+                flex: 1; /* Ocupa la otra mitad del espacio */
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 columnas en escritorio */
+            }
+        }
+
+        /* Estilos del Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000; /* Mayor que el chatbot y popup */
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s;
+        }
+
+        .lightbox-overlay.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 3001;
+        }
+        
+        /* Estilos para el nuevo carrusel de tendencias */
+        .tendencias-carrusel {
+            padding: 80px 0;
+            background-color: #FFFDD0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title-trends {
+            font-size: 2.5rem;
+            color: #880000;
+            text-align: center;
+            margin-bottom: 60px;
+            display: inline-block;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        .tendencias-container {
+            display: flex;
+            animation: deslizar-tendencias 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .tendencia-card {
+            flex: 0 0 auto;
+            width: 300px;
+            margin: 0 15px;
+            padding: 0;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+        
+        .tendencia-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .tendencia-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Animación de desplazamiento automático */
+        @keyframes deslizar-tendencias {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #880000;
+            color: #FFFDD0;
+            font-family: 'Orbitron', sans-serif;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-contenido {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-contenido h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px #FFFDD0;
+        }
+
+        .footer-contenido p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .footer-redes .redes-iconos {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .footer-redes .redes-iconos a {
+            color: #FFFDD0;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .footer-redes .redes-iconos a:hover {
+            color: #FFD700;
+            transform: scale(1.2);
+        }
+
+        .footer-redes .redes-iconos svg path {
+            fill: #FFFDD0;
+            transition: fill 0.3s;
+        }
+
+        .footer-redes .redes-iconos a:hover svg path {
+            fill: #FFD700;
+        }
+
+        .footer-derechos {
+            border-top: 1px solid #FFFDD0;
+            padding-top: 20px;
+            font-size: 12px;
+            color: #FFFDD0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                margin-top: 10px;
+                gap: 10px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                gap: 5px;
+                margin-top: 5px;
+            }
+
+            .hamburger div {
+                width: 30px;
+                height: 3px;
+                background-color: #FFFDD0;
+            }
+        
+            .footer-contenido {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-contenido > div {
+                text-align: center;
+            }
+
+            .intro {
+                height: calc(100vh - 150px - 70px);
+            }
+
+            .producto-card {
+                width: 250px;
+            }
+        }
+        /* Estilos del Pop-up */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s;
+        }
+
+        .popup-overlay.show {
+            visibility: visible;
+            opacity: 1;
+        }
+        .popup-content {
+            background-color: #880000;
+            color: #FFFDD0;
+            font-family: 'Orbitron', sans-serif;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.5s;
+        }
+
+        .popup-overlay.show .popup-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 30px;
+            color: #FFD700;
+            cursor: pointer;
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .popup-icon {
+            width: 100px;
+            animation: girar 7s linear infinite;
+        }
+
+        .popup-header h2 {
+            font-size: 2rem;
+            color: #FFFDD0;
+            text-shadow: 1px 1px #880000;
+        }
+
+        .popup-form input,
+        .popup-form button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .popup-form input {
+            background-color: #FFFDD0;
+            color: #000;
+        }
+
+        .popup-form button {
+            background-color: #FFD700;
+            color: #880000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .popup-form button:hover {
+            background-color: #FFFDD0;
+        }
+
+        /* Estilos del Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+            font-family: sans-serif;
+        }
+
+        .chatbot-btn {
+            background-color: #880000;
+            color: #FFFDD0;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            width: 350px;
+            height: 450px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .chat-window.open {
+            transform: scale(1);
+        }
+
+        .chat-header {
+            background-color: #880000;
+            color: #FFFDD0;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* Estilos de los mensajes */
+        .message {
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 15px;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            background-color: #eee;
+            align-self: flex-start;
+            color: #000;
+        }
+
+        .message.user {
+            background-color: #FFD700;
+            align-self: flex-end;
+            color: #000;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-right: 10px;
+        }
+
+        .chat-input button {
+            background-color: #880000;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <img src="img/banner.png" alt="Banner">
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="img/vinilo2.png" alt="V-Beats Logo">
+            <span>V-Beats</span>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <nav>
+            <ul id="nav-links">
+                <li><a href="#" class="active">Inicio</a></li>
+                <li><a href="#productos-section">Productos</a></li>
+                <li><a href="#galeria-video">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="intro">
+        <video autoplay muted loop playsinline class="video-fondo">
+            <source src="img/entrada.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+
+        <div class="intro-contenido">
+            <div class="intro-texto">
+                <h2>Bienvenido a Vintage Beats</h2>
+                <br>
+                <p>
+                    En Vintage Beats, celebramos la magia de la música en su forma más pura: vinilos y CD's. Explora nuestra colección de clásicos y rarezas que te harán viajar en el tiempo.
+                </p>
+            </div>
+            <div class="intro-imagen">
+                <img class="vinilo" src="img/vinilo2.png" alt="Vinilo Vintage Beats" style="display: none;">
+            </div>
+        </div>
+    </section>
+
+    <section id="productos-section" class="productos-carrusel-secciones">
+        <h2>Nuestros Productos</h2>
+        
+        <div class="carrusel-secciones" id="carrusel-secciones">
+            <div class="categoria-productos" id="seccion-vinilos">
+                <h3>Vinilos</h3>
+                <div class="productos-grid">
+                    <div class="producto-card">
+                        <img src="img/v1.png" alt="v1">
+                        <div class="producto-info">
+                            <h4>Future Nostvalsta</h4>
+                            <p>Artista: Dua Lipa</p>
+                            <p class="precio">$950.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="img/v2.png" alt="the Rolling">
+                        <div class="producto-info">
+                            <h4>Forty Licks</h4>
+                            <p>Artista: The Rolling Stone</p>
+                            <p class="precio">$950.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="img/v3.png" alt="mac miller">
+                        <div class="producto-info">
+                            <h4>Circles</h4>
+                            <p>Artista: Mac Miller</p>
+                            <p class="precio">$950.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="categoria-productos" id="seccion-cds">
+                <h3>CD's</h3>
+                <div class="productos-grid">
+                    <div class="producto-card">
+                        <img src="img/cd3.png" alt="CD One Direction Up All Night">
+                        <div class="producto-info">
+                            <h4>Up All Night</h4>
+                            <p>Artista: One Direction</p>
+                            <p class="precio">$250.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="img/cd2.png" alt="CD Little Mix DNA">
+                        <div class="producto-info">
+                            <h4>DNA</h4>
+                            <p>Artista: Little Mix</p>
+                            <p class="precio">$250.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="img/cd1.png" alt="CD Zoé ">
+                        <div class="producto-info">
+                            <h4>Aztlán</h4>
+                            <p>Artista: Zoé</p>
+                            <p class="precio">$250.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="categoria-productos" id="seccion-reproductores">
+                <h3>Reproductores</h3>
+                <div class="productos-grid">
+                    <div class="producto-card">
+                        <img src="img/r1.png" alt="Reproductor de vinilos moderno">
+                        <div class="producto-info">
+                            <h4>Reproductor Moderno</h4>
+                            <p>Marca: AudioTech</p>
+                            <p class="precio">$1,500.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="img/r2.png" alt="Reproductor de vinilos compacto">
+                        <div class="producto-info">
+                            <h4>Reproductor Compacto</h4>
+                            <p>Marca: SoundFlow</p>
+                            <p class="precio">$950.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="img/r3.png" alt="Reproductor de vinilos vintage">
+                        <div class="producto-info">
+                            <h4>Reproductor Vintage</h4>
+                            <p>Marca: RetroWave</p>
+                            <p class="precio">$1,800.00 MXN</p>
+                            <a href="#" class="btn-comprar">Comprar ahora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carrusel-botones">
+            <button id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button id="next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+    
+    <section id="galeria-video">
+        <h2 class="section-title">Nuestra Galería</h2>
+        <div class="galeria-video-container">
+            <div class="galeria-card">
+                <div class="galeria-grid">
+                    <img src="img/g1.png" alt="Imagen de la galería 1">
+                    <img src="img/g2.png" alt="Imagen de la galería 2">
+                    <img src="img/g3.png" alt="Imagen de la galería 3">
+                    <img src="img/g4.png" alt="Imagen de la galería 4">
+                    <img src="img/g5.png" alt="Imagen de la galería 5">
+                    <img src="img/g6.png" alt="Imagen de la galería 6">
+                </div>
+            </div>
+            <div class="video-card">
+                <video controls>
+                    <source src="img/avatar.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox-overlay" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content">
+            <img src="" alt="Imagen grande" id="lightbox-img">
+        </div>
+    </div>
+    
+    <section id="tendencias-carrusel" class="tendencias-carrusel">
+        <center> <h2 class="section-title-trends">Novedades</h2></center>
+        <div class="tendencias-container">
+            <div class="tendencia-card">
+                <img src="img/p1.png" alt="Flyer 1">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p2.png" alt="Flyer 2">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p3.png" alt="Flyer 3">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p4.png" alt="Flyer 4">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p5.png" alt="Flyer 5">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p1.png" alt="Flyer 1">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p2.png" alt="Flyer 2">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p3.png" alt="Flyer 3">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p4.png" alt="Flyer 4">
+            </div>
+            <div class="tendencia-card">
+                <img src="img/p5.png" alt="Flyer 5">
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="footer">
+        <div class="footer-contenido">
+            <div class="footer-info">
+                <h3>Contacto</h3>
+                <p>Estamos aquí para ayudarte con cualquier consulta.</p>
+                <p><strong>Email:</strong> vbofic@.com</p>
+                <p><strong>Teléfono:</strong> +52 55 55555555</p>
+            </div>
+
+            <div class="footer-redes">
+                <h3>Síguenos</h3>
+                <div class="redes-iconos">
+                    <a href="https://www.facebook.com/share/1CzVSKmWR5/" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M22.675 0H1.325C0.593 0 0 0.593 0 1.325v21.351C0 23.407.593 24 1.325 24h11.494v-9.294H9.691v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.658-4.788 1.325 0 2.464.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116C23.407 24 24 23.407 24 22.675V1.325C24 .593 23.407 0 22.675 0z"/></svg></a>
+                    <a href="https://www.instagram.com/vintagebts?igsh=MXZwMWFzcHllOTExZA==" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.345 3.608 1.32.975.975 1.257 2.242 1.32 3.608.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.345 2.633-1.32 3.608-.975.975-2.242 1.257-3.608 1.32-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.345-3.608-1.32-.975-.975-1.257-2.242-1.32-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.849c.062-1.366.345-2.633 1.32-3.608.975-.975 2.242-1.257 3.608-1.32C8.416 2.175 8.796 2.163 12 2.163zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324z"/></svg></a>
+                    <a href="https://x.com/VintageBeats_?t=YVcwY0N8XeeUQeKYeDXBhQ&s=08" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M18.244 2H21.5l-7.36 8.396L22 22h-6.845l-5.363-7.06L4.9 22H1.64l7.865-8.976L2 2h6.983l4.842 6.563L18.244 2zM16.998 20h1.9L7.154 4h-1.9l11.744 16z"/></svg></a>
+                    <a href="https://www.tiktok.com/@vintage_beatss" target="_blank"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12.75 2h3.5a5.75 5.75 0 0 0 5.75 5.75v3.083a9.25 9.25 0 0 1-5.75-1.833v7.5a6.5 6.5 0 1 1-6.5-6.5h1V13a3.25 3.25 0 1 0 3.25 3.25V2z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-derechos">
+            &copy; 2025. All rights reserved.
+        </div>
+    </footer>
+
+    <div id="descuento-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn">&times;</span>
+            <div class="popup-header">
+                <img src="img/vinilo.png" alt="Icono de vinilo" class="popup-icon">
+                <h2>¡No te vayas aún!</h2>
+            </div>
+            <p>Suscríbete y recibe un 10% de descuento en tu primera compra.</p>
+            <form class="popup-form">
+                <input type="email" placeholder="Tu email" required>
+                <button type="submit">Suscribirme</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="chatbot-container">
+        <button class="chatbot-btn" id="chatbot-btn">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                Chatbot V-Beats
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    ¡Hola! Soy V-Bot, ¿en qué puedo ayudarte?
+                </div>
+            </div>
+            <form class="chat-input" id="chat-form">
+                <input type="text" placeholder="Escribe un mensaje..." id="user-input">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('show');
+        });
+
+        const carrusel = document.getElementById('carrusel-secciones');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const categorias = document.querySelectorAll('.categoria-productos');
+        let currentIndex = 0;
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % categorias.length;
+            updateCarrusel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + categorias.length) % categorias.length;
+            updateCarrusel();
+        });
+
+        function updateCarrusel() {
+            const offset = -currentIndex * carrusel.offsetWidth;
+            carrusel.style.transform = `translateX(${offset}px)`;
+        }
+
+        const chatbotBtn = document.getElementById('chatbot-btn');
+        const chatWindow = document.getElementById('chat-window');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        chatbotBtn.addEventListener('click', () => {
+            chatWindow.classList.toggle('open');
+        });
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = userInput.value.trim();
+            if (message) {
+                appendMessage('user', message);
+                userInput.value = '';
+                // Simulación de respuesta del bot
+                setTimeout(() => {
+                    appendMessage('bot', 'Gracias por tu mensaje. Un miembro de nuestro equipo te responderá pronto.');
+                }, 1000);
+            }
+        });
+
+        function appendMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        setTimeout(() => {
+            const popup = document.getElementById('descuento-popup');
+            popup.classList.add('show');
+        }, 5000);
+
+        document.querySelector('.popup-overlay').addEventListener('click', (e) => {
+            if (e.target.classList.contains('popup-overlay')) {
+                document.getElementById('descuento-popup').classList.remove('show');
+            }
+        });
+
+        document.querySelector('.close-btn').addEventListener('click', () => {
+            document.getElementById('descuento-popup').classList.remove('show');
+        });
+
+        // Lógica del Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        const galleryImages = document.querySelectorAll('.galeria-grid img');
+
+        galleryImages.forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.classList.add('visible');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('visible');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
